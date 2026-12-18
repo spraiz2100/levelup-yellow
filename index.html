@@ -632,16 +632,16 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
   function todayKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
   var curStage=1, finishedToday=false;
   function saveState(){
-    try{localStorage.setItem("levelup_daily",JSON.stringify({
+    try{localStorage.setItem("levelup_daily_v2",JSON.stringify({
       date:todayKey(),xp:xp,mistakes:mistakes,stage:curStage,finished:finishedToday,vote:vote,rank:document.getElementById("rank").textContent,
       done:[1,2,3,4].filter(function(l){return document.querySelector(".stage[data-stage='"+l+"']").dataset.done;})
     }));}catch(e){}
   }
   function loadState(){
-    try{var s=JSON.parse(localStorage.getItem("levelup_daily")||"null");
+    try{var s=JSON.parse(localStorage.getItem("levelup_daily_v2")||"null");
       return (s&&s.date===todayKey())?s:null;}catch(e){return null;}
   }
-  if(location.search.indexOf("reset=1")>-1){try{localStorage.removeItem("levelup_daily");}catch(e){}}
+  if(location.search.indexOf("reset=1")>-1){try{localStorage.removeItem("levelup_daily_v2");}catch(e){}}
   function showStage(n,scroll){
     curStage=n; saveState();
     document.querySelectorAll(".stage").forEach(function(s){
