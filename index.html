@@ -661,10 +661,10 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
     4:"<br>دلوقتي اختيارك إنت في مواجهة الأسبوع تحت 👇"
   };
   var tryText={
-    1:"<b>شفت؟ ناقصك معلومات!</b><br>ولا يهمك — إحنا هنا هنديلك الأخبار والمعلومات اللي ناقصاك، بوست ورا بوست. فكّر وجرّب تاني، ولقبك مستنيك.",
-    2:"<b>شفت؟ ناقصك معلومات!</b><br>قريبة بس مش دي. إحنا هنا هنديلك أخبار ومعلومات الألعاب أول بأول عشان ما يفوتكش حاجة — جرّب تاني.",
-    3:"<b>شفت؟ ناقصك معلومات!</b><br>الكواليس مليانة أسرار، وإحنا هنا هنكشفها لك فريم فريم — جرّب تاني.",
-    4:"<b>شفت؟ ناقصك معلومات!</b><br>ده سؤال التحدي الأخير، طبيعي يبقى تقيل. معلومات زي دي بتنزل عندنا في البوستات — جرّب تاني وقرّب من الكنز."
+    1:"<b>شفت؟ ناقصك معلومات!</b><br>ولا يهمك — إحنا هنا هنديلك الأخبار والمعلومات اللي ناقصاك، بوست ورا بوست. المعلومة دي هتلاقيها عندنا في البوستات.",
+    2:"<b>شفت؟ ناقصك معلومات!</b><br>قريبة بس مش دي. إحنا هنا هنديلك أخبار ومعلومات الألعاب أول بأول عشان ما يفوتكش حاجة — تابعنا عشان ما تفوتكش.",
+    3:"<b>شفت؟ ناقصك معلومات!</b><br>الكواليس مليانة أسرار، وإحنا هنا هنكشفها لك فريم فريم — تابعنا عشان ما تفوتكش.",
+    4:"<b>شفت؟ ناقصك معلومات!</b><br>ده سؤال التحدي الأخير، طبيعي يبقى تقيل. معلومات زي دي بتنزل عندنا في البوستات — تابعنا عشان توصلك معلومات زي دي."
   };
 
   function renderQuestion(level){
@@ -681,7 +681,7 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
     var keys=["أ","ب","ج"];
     opts.forEach(function(o,i){
       var b=document.createElement("button");
-      b.type="button"; b.className="opt";
+      b.type="button"; b.className="opt"; if(o.correct)b.dataset.correct="1";
       var k=document.createElement("span"); k.className="key"; k.textContent=keys[i];
       var t=document.createElement("span"); t.textContent=o.text;
       b.appendChild(k); b.appendChild(t);
@@ -693,10 +693,18 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
   function answer(level,stage,btn,correct,fact){
     if(stage.dataset.done)return;
     if(!correct){
-      btn.classList.add("wrong");
-      setTimeout(function(){btn.classList.remove("wrong");},450);
       mistakes++;
-      feedback(stage,tryText[level]+"<br><b>"+loseTitle[level]+"</b> — كمّل وغيّره!",false,false);
+      stage.dataset.done="1";
+      stage.querySelectorAll(".opt").forEach(function(o){
+        o.disabled=true;
+        if(o.dataset.correct==="1")o.classList.add("correct");
+      });
+      btn.classList.add("wrong");
+      feedback(stage,tryText[level]+"<br><b>"+loseTitle[level]+"</b><br>المحاولة اتقفلت ونقطة الليفل راحت عليك — تابعنا وفعّل الجرس 🔔 عشان المعلومة توصلك في البوستات وما تقعش فيها تاني.",false,level!==4);
+      if(level===4){
+        document.getElementById("voteWrap").classList.add("show");
+        document.getElementById("voteWrap").scrollIntoView({behavior:"smooth",block:"center"});
+      }
       return;
     }
     stage.dataset.done="1";
