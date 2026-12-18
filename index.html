@@ -717,14 +717,9 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
         if(o.dataset.correct==="1")o.classList.add("correct");
       });
       btn.classList.add("wrong");
-      feedback(stage,tryText[level]+"<br><b>"+loseTitle[level]+"</b><br>المحاولة اتقفلت ونقطة الليفل راحت عليك — تابعنا وفعّل الجرس 🔔 عشان المعلومة توصلك في البوستات وما تقعش فيها تاني.<br><b>👇 دوس «الليفل اللي بعده» تحت عشان تكمّل.</b>",false,level!==4);
-      if(level!==4){
-        setTimeout(function(){stage.querySelector(".next-row").scrollIntoView({behavior:"smooth",block:"center"});},350);
-      }
-      if(level===4){
-        document.getElementById("voteWrap").classList.add("show");
-        document.getElementById("voteWrap").scrollIntoView({behavior:"smooth",block:"center"});
-      }
+      finishedToday=true;
+      feedback(stage,tryText[level]+"<br><b>"+loseTitle[level]+"</b><br>غلطة واحدة والتحدي اتقفل 🔒 ما فيش تكملة النهاردة — تابعنا وفعّل الجرس 🔔 عشان المعلومة توصلك في البوستات، وارجع بكرة بعد ١٢ بالليل لتحدي جديد.<br><button type=\"button\" class=\"btn btn-red\" disabled style=\"margin-top:14px\">خلصت تحدي النهاردة 🌙 ارجع بكرة بعد ١٢ بالليل</button>",false,false);
+      saveState();
       return;
     }
     stage.dataset.done="1";
