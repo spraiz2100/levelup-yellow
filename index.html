@@ -660,6 +660,7 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
     f.innerHTML=html; f.className="feedback show "+(good?"good":"try");
     if(showNext)stageEl.querySelector(".next-row").classList.add("show");
     saveState();
+    setTimeout(function(){f.scrollIntoView({behavior:"smooth",block:"center"});},250);
   }
 
 
