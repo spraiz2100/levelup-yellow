@@ -130,6 +130,18 @@ section{padding:28px 0}
 .next-row{display:none;margin-top:18px}
 .next-row.show{display:block}
 
+/* daily gift */
+.daily-gift{background:var(--paper);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--red);
+  padding:18px 16px;margin:0 0 22px;text-align:center}
+.daily-gift .gift-tag{display:inline-block;background:var(--ink);color:var(--yellow);font-family:var(--display);
+  font-weight:800;padding:3px 16px;border:3px solid var(--ink);transform:rotate(-2deg);font-size:1.02rem}
+.daily-gift h3{font-family:var(--display);font-size:1.45rem;margin:12px 0 6px;line-height:1.5}
+.daily-gift p{font-weight:600;line-height:1.9;margin:0 0 14px;font-size:1rem}
+.gift-reveal{display:none;border:4px dashed var(--ink);background:var(--yellow);padding:14px;
+  font-weight:700;line-height:1.9;font-size:1.05rem}
+.gift-reveal.show{display:block;animation:pop .3s ease}
+.gift-reveal .gift-title{font-family:var(--display);font-weight:800;font-size:1.3rem;display:block}
+
 /* loot */
 .boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
 .boxes[hidden]{display:none}
@@ -282,6 +294,15 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
     <div class="sec-head">
       <h2 class="sec-title">🎮 اللعبة الصغيرة</h2>
       <span class="sec-sub">٤ ليفلات = ٤ أقسام · بنك ٥٦ سؤال، وكل مرة ٤ أسئلة مختلفة · اجمع ١٠٠ نقطة وافتح الكنز</span>
+    </div>
+
+
+    <div class="daily-gift" id="dailyGift">
+      <span class="gift-tag">🎁 هدية اليوم</span>
+      <h3>هدية رمزية جديدة كل يوم</h3>
+      <p>افتحها وخد لقب ومهمة النهاردة جوه الموقع — وارجع بكرة تلاقي هدية مختلفة.</p>
+      <button type="button" class="btn btn-red" id="openGift">افتح هدية النهاردة 🎁</button>
+      <div class="gift-reveal" id="giftReveal" aria-live="polite"></div>
     </div>
 
     <div class="game-shell">
@@ -823,6 +844,36 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
   }
   document.getElementById("copyHandle").addEventListener("click",function(){copyHandle("copied");});
   document.getElementById("copyHandle2").addEventListener("click",function(){copyHandle("copied2");});
+
+  /* daily gift — هدية رمزية بتتغير حسب تاريخ اليوم، نفسها لكل الزوار في نفس اليوم */
+  var GIFTS=[
+    ["صيّاد الدروبات","مهمة النهاردة: اخلص الليفل التاني من أول محاولة وافتح صندوق اللوت."],
+    ["نجم البيكسل","مهمة النهاردة: ركّز في سؤال الكواليس وجاوبه من غير ما تغلط."],
+    ["بطل المواجهة","مهمة النهاردة: اختار مصيرك في المواجهة وادافع عن اختيارك في التعليقات."],
+    ["أسطورة الليفل","مهمة النهاردة: اجمع ١٠٠ نقطة كاملة وافتح الكنز الكبير."],
+    ["كاشف الأسرار","مهمة النهاردة: العب جولة كاملة ودوّر على معلومة ماكنتش تعرفها."],
+    ["سريع الإيد","مهمة النهاردة: جاوب على الأربع أسئلة من أول اختيار كل مرة."],
+    ["ملك الكومبو","مهمة النهاردة: اعمل كومبو أربع إجابات صح ورا بعض."],
+    ["حارس الكنز","مهمة النهاردة: اوصل للكنز الكبير وخد لقب النهاية."],
+    ["راكب الموجة الصفرا","مهمة النهاردة: شارك اللعبة مع صاحبك وشوف مين يطلع ليفل أعلى."],
+    ["عين الصقر","مهمة النهاردة: اقرا كل اختيار للآخر قبل ما تدوس، ولا غلطة."],
+    ["بطل الكواليس","مهمة النهاردة: شغّل مشهد الفريمات وركّز في كل فريم قبل الإجابة."],
+    ["صاحب الدروب النادر","مهمة النهاردة: افتح صندوق اللوت وخد دروب النهاردة."],
+    ["المحارب الهادي","مهمة النهاردة: لو غلطت مرة، كمّل للآخر من غير ما تعيد الجولة."],
+    ["نجم ليفل أب","مهمة النهاردة: اخلص الأربع ليفلات وفعّل جرس الصفحة عشان دروب بكرة."]
+  ];
+  document.getElementById("openGift").addEventListener("click",function(){
+    var now=new Date();
+    var day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+    var g=GIFTS[day%GIFTS.length];
+    var box=document.getElementById("giftReveal");
+    box.innerHTML="<span class=\"gift-title\">🏆 لقبك النهاردة: "+g[0]+"</span>"+g[1]+
+      "<br>دي هدية رمزية جوه الموقع، وبتتغير كل يوم — ارجع بكرة لهدية جديدة 🎁";
+    box.classList.add("show");
+    this.textContent="اتفتحت هدية النهاردة ✓";
+    this.disabled=true;
+  });
+
 
   newRun(false);
 })();
