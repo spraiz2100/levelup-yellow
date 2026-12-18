@@ -627,7 +627,23 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
     var lit=xp>=100?3:xp>=50?2:xp>=25?1:0;
     stars.forEach(function(s,i){s.classList.toggle("on",i<lit);});
   }
+
+  /* daily lock — تحدي واحد في اليوم، ريسيت ١٢ بالليل */
+  function todayKey(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+  var curStage=1, finishedToday=false;
+  function saveState(){
+    try{localStorage.setItem("levelup_daily",JSON.stringify({
+      date:todayKey(),xp:xp,mistakes:mistakes,stage:curStage,finished:finishedToday,vote:vote,
+      done:[1,2,3,4].filter(function(l){return document.querySelector(".stage[data-stage='"+l+"']").dataset.done;})
+    }));}catch(e){}
+  }
+  function loadState(){
+    try{var s=JSON.parse(localStorage.getItem("levelup_daily")||"null");
+      return (s&&s.date===todayKey())?s:null;}catch(e){return null;}
+  }
+  if(location.search.indexOf("reset=1")>-1){try{localStorage.removeItem("levelup_daily");}catch(e){}}
   function showStage(n,scroll){
+    curStage=n; saveState();
     document.querySelectorAll(".stage").forEach(function(s){
       s.classList.toggle("active",+s.dataset.stage===n);
     });
@@ -643,6 +659,7 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
     var f=stageEl.querySelector(".feedback");
     f.innerHTML=html; f.className="feedback show "+(good?"good":"try");
     if(showNext)stageEl.querySelector(".next-row").classList.add("show");
+    saveState();
   }
 
 
@@ -700,7 +717,10 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
         if(o.dataset.correct==="1")o.classList.add("correct");
       });
       btn.classList.add("wrong");
-      feedback(stage,tryText[level]+"<br><b>"+loseTitle[level]+"</b><br>المحاولة اتقفلت ونقطة الليفل راحت عليك — تابعنا وفعّل الجرس 🔔 عشان المعلومة توصلك في البوستات وما تقعش فيها تاني.",false,level!==4);
+      feedback(stage,tryText[level]+"<br><b>"+loseTitle[level]+"</b><br>المحاولة اتقفلت ونقطة الليفل راحت عليك — تابعنا وفعّل الجرس 🔔 عشان المعلومة توصلك في البوستات وما تقعش فيها تاني.<br><b>👇 دوس «الليفل اللي بعده» تحت عشان تكمّل.</b>",false,level!==4);
+      if(level!==4){
+        setTimeout(function(){stage.querySelector(".next-row").scrollIntoView({behavior:"smooth",block:"center"});},350);
+      }
       if(level===4){
         document.getElementById("voteWrap").classList.add("show");
         document.getElementById("voteWrap").scrollIntoView({behavior:"smooth",block:"center"});
@@ -773,7 +793,10 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
           (vote?"اخترت <b>"+vote+"</b> في المواجهة، وكده ":"كده ")+
           "عرفت الصفحة كلها من اللعبة: حيل ترفع مستواك، دروب كل يوم، كواليس الأنيميشن، وتصويت نتيجته بتتنفذ فعلًا. "+
           "<b>محتاج تتابعنا؟</b> لو عايز معلومات أكتر عن الألعاب تابع <b>@levelup.yellow</b> على فيسبوك وإنستجرام وفعّل زرار الجرس 🔔، وما تنساش تصوّت رسميًا في تعليقات البوست. "+
-          "والعب تاني — الأسئلة هتتغير كل مرة.";
+          "وتحدي بكرة هيفتح بعد ١٢ بالليل بأسئلة جديدة.";
+        finishedToday=true; saveState();
+        var rp=document.getElementById("replay");
+        rp.disabled=true; rp.textContent="خلصت تحدي النهاردة 🌙 ارجع بكرة بعد ١٢ بالليل";
         confetti();
       }
       showStage(n);
@@ -795,10 +818,14 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
   }
 
   /* start / replay — كل ضغطة بداية = ٤ أسئلة جديدة */
-  function startHandler(e){e.preventDefault();newRun(true);}
+  function startHandler(e){e.preventDefault();
+    if(finishedToday){showStage(5);return;}
+    if(curStage>1||document.querySelector(".stage[data-stage='1']").dataset.done){showStage(curStage);return;}
+    newRun(true);}
   document.getElementById("startBtn").addEventListener("click",startHandler);
   document.getElementById("startBtn2").addEventListener("click",startHandler);
-  document.getElementById("replay").addEventListener("click",function(){newRun(true);});
+  document.getElementById("replay").addEventListener("click",function(){
+    if(finishedToday)return; newRun(true);});
 
   /* copy handle */
   function copyHandle(outId){
@@ -815,7 +842,29 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
 
 
 
+  var saved=loadState();
   newRun(false);
+  if(saved){
+    mistakes=saved.mistakes||0; vote=saved.vote||""; finishedToday=!!saved.finished;
+    setXP(saved.xp||0);
+    (saved.done||[]).forEach(function(l){
+      var st=document.querySelector(".stage[data-stage='"+l+"']");
+      st.dataset.done="1";
+      st.querySelectorAll(".opt").forEach(function(o){o.disabled=true;});
+      feedback(st,"<b>الليفل ده اتلعب النهاردة واتقفل 🔒</b>",true,l!==4);
+    });
+    if(finishedToday){
+      document.getElementById("rank").textContent=
+        "لقبك النهائي: "+(mistakes===0?"أسطورة ليفل أب 🏆":mistakes<=2?"بطل بيغلط وبيتعلم 😎":"ملك المحاولات 😂");
+      document.getElementById("finalText").innerHTML=
+        "خلصت تحدي النهاردة 🌙 <b>ارجع بكرة بعد ١٢ بالليل</b> وهتلاقي تحدي جديد بأسئلة مختلفة. لحد ما ييجي، تابع <b>@levelup.yellow</b> وفعّل الجرس 🔔 عشان معلومات البوستات توصلك وما تقعش في أسئلة بكرة.";
+      var rp=document.getElementById("replay");
+      rp.disabled=true; rp.textContent="خلصت تحدي النهاردة 🌙 ارجع بكرة بعد ١٢ بالليل";
+      showStage(5,false);
+    }else{
+      showStage(saved.stage||1,false);
+    }
+  }
 })();
 </script>
 </body>
