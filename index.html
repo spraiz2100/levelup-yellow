@@ -273,7 +273,7 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
         <h1>أهلًا بيك في<br>ليفل <span class="up">أب</span></h1>
         <p class="slogan">كل بوست ليفل جديد <span class="star">★</span></p>
         <p class="lede">ألعاب ترفع مستواك.. وأنيميشن يكشف الكواليس.<br>
-        لعبة أسئلة سريعة من بنك ٥٦ سؤال: كل مرة ٤ أسئلة مختلفة، كل إجابة صح تطلّعك ليفل وتفتحلك جايزة معلومة، ولو غلطت هتعرف ناقصك إيه — وإحنا هنا عشان نكمّلهولك.</p>
+        لعبة أسئلة سريعة من بنك ٥٦ سؤال: كل مرة ٤ أسئلة مختلفة، كل إجابة صح تطلّعك ليفل وتديلك لقب مميز، ولو غلطت هتعرف ناقصك إيه — وإحنا هنا عشان نكمّلهولك.</p>
       </div>
       <div class="hero-cta">
         <a class="btn btn-red" href="#game" id="startBtn">ابدأ اللعبة 🎮</a>
@@ -315,7 +315,7 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
       <div class="stage active" data-stage="1">
         <div class="chips"><span class="cat cat-red">ليفل أب — LEVEL UP</span><span class="diff">تسخين · سهل</span></div>
         <h3 class="q-text"></h3>
-        <p class="hint">أول ليفل هو قلب الصفحة <b>ليفل أب</b>: معلومات وحيل ترفع مستواك فعلًا — مش كلام بديهي أي لاعب عارفه. جاوب صح واطلع للمستوى التاني وافتح جايزتك.</p>
+        <p class="hint">أول ليفل هو قلب الصفحة <b>ليفل أب</b>: معلومات وحيل ترفع مستواك فعلًا — مش كلام بديهي أي لاعب عارفه. جاوب صح واطلع للمستوى التاني وخد لقبك.</p>
         <div class="options"></div>
         <div class="feedback" aria-live="polite"></div>
         <div class="next-row"><button type="button" class="btn btn-red" data-next="2">الليفل اللي بعده ←</button></div>
@@ -325,24 +325,9 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
       <div class="stage" data-stage="2">
         <div class="chips"><span class="cat cat-black">دروب اليوم — DAILY DROP</span><span class="diff">متوسط</span></div>
         <h3 class="q-text"></h3>
-        <p class="hint">ده قسم <b>دروب اليوم</b>: أخبار ومعلومات وأسرار نادرة بتنزل عندنا كل يوم. جاوب صح، وهتفتح صناديق اللوت وتاخد دروب النهاردة جايزة.</p>
+        <p class="hint">ده قسم <b>دروب اليوم</b>: أخبار ومعلومات وأسرار نادرة بتنزل عندنا كل يوم. جاوب صح وخد لقب الليفل.</p>
         <div class="options"></div>
         <div class="feedback" aria-live="polite"></div>
-        <div class="boxes" id="prizeBoxes" hidden>
-          <button type="button" class="loot" data-rarity="دروب نادر ★★">
-            <svg viewBox="0 0 100 84" aria-hidden="true"><rect x="8" y="34" width="84" height="44" fill="#A85B14" stroke="#111" stroke-width="5"/><path d="M8 34 Q50 4 92 34" fill="#C97A22" stroke="#111" stroke-width="5"/><rect x="42" y="34" width="16" height="44" fill="#E63329" stroke="#111" stroke-width="4"/><rect x="40" y="44" width="20" height="20" fill="#FFD400" stroke="#111" stroke-width="4"/><circle cx="50" cy="54" r="4" fill="#111"/></svg>
-            الصندوق الأول
-          </button>
-          <button type="button" class="loot" data-rarity="دروب أسطوري ★★★">
-            <svg viewBox="0 0 100 84" aria-hidden="true"><rect x="8" y="34" width="84" height="44" fill="#A85B14" stroke="#111" stroke-width="5"/><path d="M8 34 Q50 4 92 34" fill="#C97A22" stroke="#111" stroke-width="5"/><rect x="42" y="34" width="16" height="44" fill="#00C2E8" stroke="#111" stroke-width="4"/><rect x="40" y="44" width="20" height="20" fill="#FFD400" stroke="#111" stroke-width="4"/><circle cx="50" cy="54" r="4" fill="#111"/></svg>
-            الصندوق التاني
-          </button>
-          <button type="button" class="loot" data-rarity="دروب نادر ★★">
-            <svg viewBox="0 0 100 84" aria-hidden="true"><rect x="8" y="34" width="84" height="44" fill="#A85B14" stroke="#111" stroke-width="5"/><path d="M8 34 Q50 4 92 34" fill="#C97A22" stroke="#111" stroke-width="5"/><rect x="42" y="34" width="16" height="44" fill="#FF2E88" stroke="#111" stroke-width="4"/><rect x="40" y="44" width="20" height="20" fill="#FFD400" stroke="#111" stroke-width="4"/><circle cx="50" cy="54" r="4" fill="#111"/></svg>
-            الصندوق التالت
-          </button>
-        </div>
-        <div class="drop-reveal" aria-live="polite"></div>
         <div class="next-row"><button type="button" class="btn btn-red" data-next="3">الليفل اللي بعده ←</button></div>
       </div>
 
@@ -408,13 +393,6 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
           <div>⚪ اختار مصيرك — اتفتح ✓</div>
         </div>
 
-        <div class="daily-gift" style="margin:20px 0 0">
-          <span class="gift-tag">🎁 هدية النهاردة</span>
-          <h3>خلصت الأربع أسئلة.. دي هديتك</h3>
-          <p>هدية رمزية جوه الموقع، وبتتغير كل يوم — ارجع بكرة والعب تاني لهدية جديدة.</p>
-          <button type="button" class="btn btn-red" id="openGift">افتح هدية النهاردة 🎁</button>
-          <div class="gift-reveal" id="giftReveal" aria-live="polite"></div>
-        </div>
         <div class="hero-cta">
           <button type="button" class="btn btn-red" id="copyHandle2">🔔 تابعنا وفعّل الجرس: انسخ الهاندل</button>
           <button type="button" class="btn" id="replay">العب تاني بأسئلة جديدة ↻</button>
@@ -637,7 +615,7 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
   ]
   };
 
-  var xp=0, vote="", lastPick={};
+  var xp=0, vote="", lastPick={}, mistakes=0;
   var xpFill=document.getElementById("xpFill"), xpNum=document.getElementById("xpNum"),
       hudLevel=document.getElementById("hudLevel"),
       dots=document.querySelectorAll("#dots .dot"),
@@ -667,21 +645,24 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
     if(showNext)stageEl.querySelector(".next-row").classList.add("show");
   }
 
+
+  var winTitle={1:"🏅 لقبك: صيّاد المعلومة",2:"🏅 لقبك: ملك الدروب",3:"🏅 لقبك: رسّام الكواليس",4:"🏅 لقبك: وحش الليفل الأخير"};
+  var loseTitle={1:"😅 لقبك المؤقت: تايه في أول ليفل",2:"😅 لقبك المؤقت: الدروب فاتك",3:"😅 لقبك المؤقت: فريم ناقص",4:"😅 لقبك المؤقت: البوس علّم عليك"};
   var goodLead={
     1:"<b>برافو عليك يا فنان! +٢٥ نقطة ★ دلوقتي إنت طلعت للمستوى التاني.</b><br>",
-    2:"<b>برافو عليك يا فنان! +١٥ نقطة ★</b><br>",
+    2:"<b>برافو عليك يا فنان! +٢٥ نقطة ★</b><br>",
     3:"<b>صح! +٢٥ نقطة ★</b><br>",
     4:"<b>إجابة الأبطال! +٢٥ نقطة ★</b><br>"
   };
   var goodTail={
     1:"<br>بس أكيد هينقصك شوية حاجات في الطريق — عشان كده هتلاقي الأخبار والمعلومات بتنزل عندنا أول بأول، وفعّل زرار الجرس 🔔 عشان يوصلك كل جديد.",
-    2:"<br>كده فتحت جايزة الليفل: اختار صندوق لوت واحد وافتح دروب النهاردة 👇",
+    2:"<br>ده قسم <b>دروب اليوم</b>: أسرار ومعلومات نادرة بتنزل عندنا كل يوم.",
     3:"<br>ده قسم <b>كواليس البيكسل</b>: بنوريك المشهد اتبنى إزاي فريم فريم.",
     4:"<br>دلوقتي اختيارك إنت في مواجهة الأسبوع تحت 👇"
   };
   var tryText={
-    1:"<b>شفت؟ ناقصك معلومات!</b><br>ولا يهمك — إحنا هنا هنديلك الأخبار والمعلومات اللي ناقصاك، بوست ورا بوست. فكّر وجرّب تاني، والجايزة مستنياك.",
-    2:"<b>شفت؟ ناقصك معلومات!</b><br>قريبة بس مش دي. إحنا هنا هنديلك أخبار ومعلومات الألعاب أول بأول عشان ما يفوتكش حاجة — جرّب تاني وافتح الصناديق.",
+    1:"<b>شفت؟ ناقصك معلومات!</b><br>ولا يهمك — إحنا هنا هنديلك الأخبار والمعلومات اللي ناقصاك، بوست ورا بوست. فكّر وجرّب تاني، ولقبك مستنيك.",
+    2:"<b>شفت؟ ناقصك معلومات!</b><br>قريبة بس مش دي. إحنا هنا هنديلك أخبار ومعلومات الألعاب أول بأول عشان ما يفوتكش حاجة — جرّب تاني.",
     3:"<b>شفت؟ ناقصك معلومات!</b><br>الكواليس مليانة أسرار، وإحنا هنا هنكشفها لك فريم فريم — جرّب تاني.",
     4:"<b>شفت؟ ناقصك معلومات!</b><br>ده سؤال التحدي الأخير، طبيعي يبقى تقيل. معلومات زي دي بتنزل عندنا في البوستات — جرّب تاني وقرّب من الكنز."
   };
@@ -714,18 +695,16 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
     if(!correct){
       btn.classList.add("wrong");
       setTimeout(function(){btn.classList.remove("wrong");},450);
-      feedback(stage,tryText[level],false,false);
+      mistakes++;
+      feedback(stage,tryText[level]+"<br><b>"+loseTitle[level]+"</b> — كمّل وغيّره!",false,false);
       return;
     }
     stage.dataset.done="1";
     stage.querySelectorAll(".opt").forEach(function(o){o.disabled=true;});
     btn.classList.add("correct");
-    setXP(xp+(level===2?15:25));
-    var html=goodLead[level]+"<b>جايزة المعلومة:</b> "+fact+goodTail[level];
-    if(level===2){
-      feedback(stage,html,true,false);
-      document.getElementById("prizeBoxes").hidden=false;
-    }else if(level===4){
+    setXP(xp+25);
+    var html=goodLead[level]+"<b>"+winTitle[level]+"</b><br><b>معلومة الليفل:</b> "+fact+goodTail[level];
+    if(level===4){
       feedback(stage,html,true,false);
       document.getElementById("voteWrap").classList.add("show");
       document.getElementById("voteWrap").scrollIntoView({behavior:"smooth",block:"center"});
@@ -735,38 +714,18 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
   }
 
   function newRun(scroll){
-    vote=""; setXP(0);
+    vote=""; mistakes=0; setXP(0);
     document.querySelectorAll(".stage").forEach(function(s){
-      delete s.dataset.done; delete s.dataset.lootDone;
+      delete s.dataset.done;
       var f=s.querySelector(".feedback"); if(f){f.className="feedback";f.innerHTML="";}
-      var d=s.querySelector(".drop-reveal"); if(d)d.classList.remove("show");
       var nx=s.querySelector(".next-row"); if(nx)nx.classList.remove("show");
       s.querySelectorAll(".vs-side").forEach(function(b){b.classList.remove("picked");});
     });
-    document.querySelectorAll(".loot").forEach(function(b){b.disabled=false;b.classList.remove("picked");});
-    document.getElementById("prizeBoxes").hidden=true;
     document.getElementById("voteWrap").classList.remove("show");
     [1,2,3,4].forEach(renderQuestion);
     showStage(1,scroll);
   }
 
-  /* loot boxes */
-  document.querySelectorAll(".loot").forEach(function(box){
-    box.addEventListener("click",function(){
-      var stage=box.closest(".stage");
-      if(stage.dataset.lootDone)return;
-      stage.dataset.lootDone="1";
-      document.querySelectorAll(".loot").forEach(function(b){b.disabled=true;});
-      box.classList.add("picked"); box.disabled=false;
-      var reveal=stage.querySelector(".drop-reveal");
-      reveal.innerHTML="<span class='rarity'>"+box.dataset.rarity+" — +١٠ نقط ★ وطلعت للمستوى التالت!</span>"+
-        "دروب النهاردة: <b>غرفة سرية في Batman: Arkham Asylum</b> جواها مخططات الجزء التاني قبل إعلانه، "+
-        "وفضلت مستخبية ٦ شهور لحد ما المطوّرين كشفوها بنفسهم. ده قسم <b>دروب اليوم</b>: الجديد والنادر كل يوم، وتفاصيله الكاملة في البوست على فيسبوك وإنستجرام.";
-      reveal.classList.add("show");
-      stage.querySelector(".next-row").classList.add("show");
-      setXP(xp+10);
-    });
-  });
 
   /* frame animation */
   var playing=false;
@@ -801,7 +760,7 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
       var n=+btn.dataset.next;
       if(n===5){
         document.getElementById("rank").textContent=
-          "لقبك: "+(vote==="Sekiro"?"سيف الكواليس":"صيّاد الدروبات");
+          "لقبك النهائي: "+(mistakes===0?"أسطورة ليفل أب 🏆":mistakes<=2?"بطل بيغلط وبيتعلم 😎":"ملك المحاولات 😂");
         document.getElementById("finalText").innerHTML=
           (vote?"اخترت <b>"+vote+"</b> في المواجهة، وكده ":"كده ")+
           "عرفت الصفحة كلها من اللعبة: حيل ترفع مستواك، دروب كل يوم، كواليس الأنيميشن، وتصويت نتيجته بتتنفذ فعلًا. "+
@@ -846,34 +805,6 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
   document.getElementById("copyHandle").addEventListener("click",function(){copyHandle("copied");});
   document.getElementById("copyHandle2").addEventListener("click",function(){copyHandle("copied2");});
 
-  /* daily gift — هدية رمزية بتتغير حسب تاريخ اليوم، نفسها لكل الزوار في نفس اليوم */
-  var GIFTS=[
-    ["صيّاد الدروبات","مهمة النهاردة: اخلص الليفل التاني من أول محاولة وافتح صندوق اللوت."],
-    ["نجم البيكسل","مهمة النهاردة: ركّز في سؤال الكواليس وجاوبه من غير ما تغلط."],
-    ["بطل المواجهة","مهمة النهاردة: اختار مصيرك في المواجهة وادافع عن اختيارك في التعليقات."],
-    ["أسطورة الليفل","مهمة النهاردة: اجمع ١٠٠ نقطة كاملة وافتح الكنز الكبير."],
-    ["كاشف الأسرار","مهمة النهاردة: العب جولة كاملة ودوّر على معلومة ماكنتش تعرفها."],
-    ["سريع الإيد","مهمة النهاردة: جاوب على الأربع أسئلة من أول اختيار كل مرة."],
-    ["ملك الكومبو","مهمة النهاردة: اعمل كومبو أربع إجابات صح ورا بعض."],
-    ["حارس الكنز","مهمة النهاردة: اوصل للكنز الكبير وخد لقب النهاية."],
-    ["راكب الموجة الصفرا","مهمة النهاردة: شارك اللعبة مع صاحبك وشوف مين يطلع ليفل أعلى."],
-    ["عين الصقر","مهمة النهاردة: اقرا كل اختيار للآخر قبل ما تدوس، ولا غلطة."],
-    ["بطل الكواليس","مهمة النهاردة: شغّل مشهد الفريمات وركّز في كل فريم قبل الإجابة."],
-    ["صاحب الدروب النادر","مهمة النهاردة: افتح صندوق اللوت وخد دروب النهاردة."],
-    ["المحارب الهادي","مهمة النهاردة: لو غلطت مرة، كمّل للآخر من غير ما تعيد الجولة."],
-    ["نجم ليفل أب","مهمة النهاردة: اخلص الأربع ليفلات وفعّل جرس الصفحة عشان دروب بكرة."]
-  ];
-  document.getElementById("openGift").addEventListener("click",function(){
-    var now=new Date();
-    var day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
-    var g=GIFTS[day%GIFTS.length];
-    var box=document.getElementById("giftReveal");
-    box.innerHTML="<span class=\"gift-title\">🏆 لقبك النهاردة: "+g[0]+"</span>"+g[1]+
-      "<br>دي هدية رمزية جوه الموقع، وبتتغير كل يوم — ارجع بكرة لهدية جديدة 🎁";
-    box.classList.add("show");
-    this.textContent="اتفتحت هدية النهاردة ✓";
-    this.disabled=true;
-  });
 
 
   newRun(false);
