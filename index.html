@@ -384,7 +384,7 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
           <path d="M80 6 l6 14 15 2 -11 10 3 15 -13 -8 -13 8 3 -15 -11 -10 15 -2 Z" fill="#FFD400" stroke="#111" stroke-width="4"/>
         </svg>
         <h3>طلعت ليفل! ★★★</h3>
-        <span class="rank" id="rank">لقبك: صيّاد الدروبات</span>
+        <span class="rank" id="rank">لقبك هيظهر هنا بعد ما تخلص</span>
         <p class="hint" id="finalText" style="max-width:520px;margin-inline:auto"></p>
         <div class="unlocked">
           <div>🔴 ليفل أب — اتفتح ✓</div>
@@ -633,7 +633,7 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
   var curStage=1, finishedToday=false;
   function saveState(){
     try{localStorage.setItem("levelup_daily",JSON.stringify({
-      date:todayKey(),xp:xp,mistakes:mistakes,stage:curStage,finished:finishedToday,vote:vote,
+      date:todayKey(),xp:xp,mistakes:mistakes,stage:curStage,finished:finishedToday,vote:vote,rank:document.getElementById("rank").textContent,
       done:[1,2,3,4].filter(function(l){return document.querySelector(".stage[data-stage='"+l+"']").dataset.done;})
     }));}catch(e){}
   }
@@ -670,7 +670,7 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
     3:["😂 لقبك: فريم وقع من الفيلم","😂 لقبك: رسّام على ما تفرج","😂 لقبك: الكواليس طردته بره"],
     4:["😂 لقبك: البوس عمله كومبو وخلص عليه","😂 لقبك: وصل للنهاية واتزحلق","😂 لقبك: وحش الليفل الأخير ضحك عليه"]
   };
-  function pickLoseTitle(level){var a=pickLoseTitle(level);return a[Math.floor(Math.random()*a.length)];}
+  function pickLoseTitle(level){var a=loseTitle[level];return a[Math.floor(Math.random()*a.length)];}
   var goodLead={
     1:"<b>برافو عليك يا فنان! +٢٥ نقطة ★ دلوقتي إنت طلعت للمستوى التاني.</b><br>",
     2:"<b>برافو عليك يا فنان! +٢٥ نقطة ★</b><br>",
@@ -724,6 +724,8 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
       });
       btn.classList.add("wrong");
       finishedToday=true;
+      document.getElementById("rank").textContent=pickLoseTitle(level);
+      document.getElementById("finalText").innerHTML="غلطت والتحدي اتقفل النهاردة 🔒 ارجع بكرة بعد ١٢ بالليل لتحدي جديد، وتابع <b>@levelup.yellow</b> وفعّل الجرس 🔔 عشان المعلومة توصلك في البوستات.";
       feedback(stage,tryText[level]+"<br><b>"+pickLoseTitle(level)+"</b><br>غلطة واحدة والتحدي اتقفل 🔒 ما فيش تكملة النهاردة — تابعنا وفعّل الجرس 🔔 عشان المعلومة توصلك في البوستات، وارجع بكرة بعد ١٢ بالليل لتحدي جديد.<br><button type=\"button\" class=\"btn btn-red\" disabled style=\"margin-top:14px\">خلصت تحدي النهاردة 🌙 ارجع بكرة بعد ١٢ بالليل</button>",false,false);
       saveState();
       return;
@@ -855,8 +857,8 @@ footer p{font-weight:600;line-height:1.9;margin:6px 0}
       feedback(st,"<b>الليفل ده اتلعب النهاردة واتقفل 🔒</b>",true,l!==4);
     });
     if(finishedToday){
-      document.getElementById("rank").textContent=
-        "لقبك النهائي: "+(mistakes===0?"أسطورة ليفل أب 🏆":mistakes<=2?"بطل بيغلط وبيتعلم 😎":"ملك المحاولات 😂");
+      document.getElementById("rank").textContent=saved.rank||
+        ("لقبك النهائي: "+(mistakes===0?"أسطورة ليفل أب 🏆":"ملك المحاولات 😂"));
       document.getElementById("finalText").innerHTML=
         "خلصت تحدي النهاردة 🌙 <b>ارجع بكرة بعد ١٢ بالليل</b> وهتلاقي تحدي جديد بأسئلة مختلفة. لحد ما ييجي، تابع <b>@levelup.yellow</b> وفعّل الجرس 🔔 عشان معلومات البوستات توصلك وما تقعش في أسئلة بكرة.";
       var rp=document.getElementById("replay");
